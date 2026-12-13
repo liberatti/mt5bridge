@@ -1,9 +1,6 @@
 from flask import Blueprint, request
-from nxcore.controllers.base_controller import (
-    has_any_authority,
-    response_data,
-    response_error,
-)
+from middleware.auth import has_any_authority
+from middleware.response import response_data, response_error
 from services.market_data_service import MarketDataService
 
 market_data_bp = Blueprint("market_data", __name__)

@@ -15,7 +15,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PORT=5000 \
     HOST=0.0.0.0
 
-RUN apt-get update && apt-get install -y --install-recommends \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     gnupg \
@@ -48,7 +48,7 @@ RUN dpkg --add-architecture i386 \
     && curl -fsSL https://dl.winehq.org/wine-builds/winehq.key -o /etc/apt/keyrings/winehq-archive.key \
     && curl -fsSL https://dl.winehq.org/wine-builds/ubuntu/dists/noble/winehq-noble.sources -o /etc/apt/sources.list.d/winehq-noble.sources \
     && apt-get update \
-    && apt-get install -y --install-recommends winehq-staging \
+    && apt-get install -y --no-install-recommends winehq-staging \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
               /usr/share/doc/* \

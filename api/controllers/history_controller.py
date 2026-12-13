@@ -1,5 +1,6 @@
 from flask import Blueprint, request
-from nxcore.controllers.base_controller import has_any_authority, response_data
+from middleware.auth import has_any_authority
+from middleware.response import response_data
 from services.history_service import HistoryService
 
 history_bp = Blueprint("history", __name__)

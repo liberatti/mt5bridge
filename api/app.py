@@ -7,10 +7,10 @@ from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
 import config
-import nxcore.config as nxcore_config
-from nxcore.middleware.jwt_manager import JWTManager
-from nxcore.middleware.logging_manager import LoggingManager
-from nxcore.controllers.base_controller import response_error, response_error_500
+import middleware.config as middleware_config
+from middleware.jwt_manager import JWTManager
+from middleware.logging_manager import LoggingManager
+from middleware.response import response_error, response_error_500
 from routes import register_routes
 
 logger = logging.getLogger("flask_app")
@@ -26,7 +26,7 @@ def create_app() -> Flask:
     Returns:
         Flask: Fully configured Flask application instance.
     """
-    nxcore_config.init(
+    middleware_config.init(
         {
             "LOGLEVEL": config.LOGLEVEL,
             "JWT_SECRET_KEY": config.JWT_SECRET_KEY,

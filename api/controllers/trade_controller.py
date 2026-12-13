@@ -1,9 +1,6 @@
 from flask import Blueprint, request
-from nxcore.controllers.base_controller import (
-    has_any_authority,
-    response_data,
-    response_error,
-)
+from middleware.auth import has_any_authority
+from middleware.response import response_data, response_error
 from services.trade_service import TradeService
 
 trade_bp = Blueprint("trade", __name__)

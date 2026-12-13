@@ -8,11 +8,11 @@ def render_template(template_path: str, output_path: str, context: dict = None) 
     template_file = os.path.basename(template_path)
 
     # Internal non-HTML configuration templating (e.g. server configs)
-    env = Environment(loader=FileSystemLoader(template_dir), autoescape=False)  # nosemgrep: python.flask.security.xss.audit.direct-use-of-jinja2.direct-use-of-jinja2
+    env = Environment(loader=FileSystemLoader(template_dir), autoescape=False)
     template = env.get_template(template_file)
 
     ctx = dict(os.environ) if context is None else {**os.environ, **context}
-    rendered = template.render(ctx)  # nosemgrep: python.flask.security.xss.audit.direct-use-of-jinja2.direct-use-of-jinja2
+    rendered = template.render(ctx)
 
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:

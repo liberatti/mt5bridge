@@ -8,4 +8,4 @@ schedule~=1.2.2
 setuptools~=75.8.2
 Jinja2~=3.1.4
 requests
-nxcore[web] @ git+https://github.com/liberatti/nxcore@v1.0.6-rc
+PyJWT>=2.12.1,<3

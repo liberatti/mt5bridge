@@ -1,6 +1,6 @@
 from typing import Any, Optional
 from flask import Response
-from nxcore.controllers.base_controller import (
+from middleware.response import (
     response_data,
     response_ok,
     response_error,
@@ -14,7 +14,7 @@ def make_response(
     status_code: int = 200,
 ) -> Response:
     """
-    Compatibility response wrapper delegating to nxcore standardized response format.
+    Compatibility response wrapper delegating to standardized response format.
 
     Args:
         data (Any, optional): Data payload to return inside the response.
