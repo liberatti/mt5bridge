@@ -79,14 +79,8 @@ if [ -f "$MT5_DIR/terminal64.exe" ]; then
         cp -f "/opt/setup/config/servers.dat" "$MT5_DIR/config/servers.dat"
     fi
 
-    # Smart startup symbol default according to broker environment
-    if [[ "$MT5_SERVER" =~ (^XP|BTG|BancoBTG) ]] && [ "${MT5_STARTUP_SYMBOL:-EURUSD}" = "EURUSD" ]; then
-        echo "[3/3] B3 broker ($MT5_SERVER) detected: defaulting startup symbol to PETR4 for B3 compatibility."
-        export MT5_STARTUP_SYMBOL="PETR4"
-    elif [[ "$MT5_SERVER" =~ ^MetaQuotes ]] && [ "$MT5_STARTUP_SYMBOL" = "PETR4" ]; then
-        echo "[3/3] MetaQuotes broker detected: defaulting startup symbol to EURUSD for Forex compatibility."
-        export MT5_STARTUP_SYMBOL="EURUSD"
-    fi
+    # Default startup chart symbol to EURUSD so RestGateway OnInit() runs even before broker login/symbol sync
+    export MT5_STARTUP_SYMBOL="${MT5_STARTUP_SYMBOL:-EURUSD}"
 
     # Render Jinja2 template for common.ini with environment variables
     if [ -f "/opt/setup/config/common.ini.j2" ]; then

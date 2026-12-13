@@ -386,6 +386,14 @@ Available arguments:
 
 ---
 
+## ⚖️ Limitation of Liability
+
+**Disclaimer of Warranty**: This software is provided "AS IS", without warranty of any kind, express or implied. The author(s) and contributor(s) shall not be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the software or the use or other dealings in the software.
+
+**Use at Your Own Risk**: You are solely responsible for any decisions made or actions taken based on the data provided by MT5Bridge.
+
+---
+
 ## 📄 License
 
 This project is licensed under the **Apache License 2.0** - see the [LICENSE](file:///home/liberatti/workspace/github.com/liberatti/mt5bridge/LICENSE) file for details.

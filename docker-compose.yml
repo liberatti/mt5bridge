@@ -14,7 +14,8 @@ services:
       - "5000:5000"
       - "22347:22347"
     environment:
-      - MT5_STARTUP_SYMBOL=PETR4
+      # EURUSD is used as the host chart so RestGateway initializes even before B3 login/symbol sync
+      - MT5_STARTUP_SYMBOL=EURUSD
       - MT5_STARTUP_PERIOD=M1
       - MT5_LOGIN=xxxxxxxxxxx
       - MT5_PASSWORD=xxxxxxxxx
@@ -34,7 +35,8 @@ services:
       - "5001:5000"
       - "22348:22347"
     environment:
-      - MT5_STARTUP_SYMBOL=PETR4
+      # EURUSD is used as the host chart so RestGateway initializes even before B3 login/symbol sync
+      - MT5_STARTUP_SYMBOL=EURUSD
       - MT5_STARTUP_PERIOD=H1
       - MT5_LOGIN=yyyyyyyyy
       - MT5_PASSWORD=yyyyyyyy
